@@ -1,0 +1,53 @@
+const express = require("express");
+
+const app = express();
+
+app.use(express.json());
+
+const movies = [
+    {
+        id: 1,
+        title: "Star Wars",
+        year: 1977,
+        rating: 8.6,
+        actors: ["Mark Hamil", "Harrison Ford", "Carrie Fisher", "Peter Cushing"],
+
+    },
+    {
+        id: 2,
+        title: "Avengers", 
+        years:2003,
+        rating: 8.9,
+        actors: ["Chris Hemsworth", "Chris Evans", "Robert Downie Junior", "Scarlett Johanson"],
+    },
+];
+
+app.get("/api/movies", (req,res) => {
+    res.send(movies);
+});
+
+
+app.get("/", (req,res) => {
+    res.send("Hello World from Airtribe");
+});
+
+app.post("/api/movies", (req,res) => {
+    const movie = req.body;
+    movie.id = movies.length + 1;
+    movies.push(movie);
+    res.send(movie);
+})
+
+app.post("/api/movies/:id", (req,res) => {
+    const id = req.params.id;
+    const movie = movies.find((movie) => movie.id === parseInt(id));
+    movie.title = req.body.title;
+        movie.year = req.body.year;
+        movie.rating = req.body.rating;
+        movie.actors = req.body.actors;
+        res.send(movie);
+})
+
+app.listen(3000, () => {
+    console.log("Server is up and running on port 3000...");
+})
